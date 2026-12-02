@@ -1,0 +1,5 @@
+# Keep the checkout byte-for-byte identical on every platform.
+* text=auto eol=lf
+
+*.svg text
+*.yml text

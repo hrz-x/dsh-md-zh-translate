@@ -1,0 +1,19 @@
+# Dependencies and build output never belong in the repository.
+node_modules/
+.pnpm-store/
+
+# Packed artifacts and local test output.
+*.tgz
+*.tar.gz
+coverage/
+*.log
+
+# Editor and OS noise.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated plugin-market data, if someone runs the generator here.
+.plugin-market-cache/

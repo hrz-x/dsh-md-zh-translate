@@ -1,0 +1,34 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The Host half is ESM; parse it before anything else.
+      - name: Syntax check
+        run: |
+          node --check index.js
+          node --check client.js
+
+      # Manifest, bundle id, patch row, locales, icon and the packaged file list.
+      - name: Repository checks
+        run: node scripts/check.mjs
+
+      # Prove the published tarball carries every runtime file.
+      - name: Packaged files
+        run: npm pack --dry-run

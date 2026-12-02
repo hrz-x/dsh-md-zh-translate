@@ -1,0 +1,62 @@
+{
+  "name": "dsh-md-zh-translate",
+  "version": "1.0.0",
+  "description": "Translate a Markdown document previewed in the right panel of the DeepSeek Harness Web GUI into Chinese.",
+  "license": "MIT",
+  "author": "hrz-x",
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "markdown",
+    "translation",
+    "chinese"
+  ],
+  "homepage": "https://github.com/hrz-x/dsh-md-zh-translate#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrz-x/dsh-md-zh-translate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hrz-x/dsh-md-zh-translate/issues"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0-0 <0.3.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "scripts"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview"
+      ]
+    }
+  }
+}

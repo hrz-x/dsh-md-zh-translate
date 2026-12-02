@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Markdown to Chinese",
+    "description": "Adds a 中文 action to the header of a Markdown file previewed in the right panel; it opens a tab with the document machine-translated into Chinese beside the original and never modifies the file. The document text is sent to this profile's translation service (Bing by default), so translate only documents you may share with it. Headings, lists, tables, quotes, links, images and code blocks keep their structure, and fenced code is never sent. Long files are translated in several requests with progress and a Stop control; a failure keeps the finished part and offers Retry."
+  }
+}
